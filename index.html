@@ -1,1041 +1,176 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yaseen Islamia English Medium School — Winter Vacation Work Portal</title>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teachers Checking | Yaseen Islamia English Medium School</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --bg: #f8fafc;
       --card: #ffffff;
-      --primary: #14365d;
-      --primary-light: #1e4f86;
-      --accent: #0d9488;
-      --whatsapp: #16a34a;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #cbd5e1;
-      --success: #15803d;
-      --success-bg: #dcfce7;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --good: #15803d;
       --warn: #b45309;
-      --warn-bg: #fef3c7;
-      --danger: #b91c1c;
     }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
     header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      background: #0b1936;
       color: #fff;
-      padding: 16px;
-      text-align: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 1.22rem;
-      font-weight: 700;
-    }
-
-    header p {
-      margin: 4px 0 0;
-      font-size: 0.86rem;
-      opacity: 0.92;
-    }
-
-    .status-bar {
-      max-width: 980px;
-      margin: 12px auto 0;
-      padding: 0 12px;
+      padding: 12px 16px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      background: #e2e8f0;
-      color: #334155;
-    }
-
-    .badge.live {
-      background: var(--success-bg);
-      color: var(--success);
-    }
-
-    .tabs {
-      max-width: 980px;
-      margin: 12px auto 0;
-      padding: 0 12px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 38px; height: 42px; object-fit: contain; }
+    .brand h1 { margin: 0; font-size: 0.96rem; font-weight: 800; }
+    .brand small { display: block; color: #cbd5e1; font-size: 0.74rem; }
+    .tabs { display: flex; gap: 8px; }
     .tab-btn {
-      padding: 12px 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .tab-btn.active {
-      background: var(--primary);
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12);
       color: #fff;
-      border-color: var(--primary);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
     }
-
-    main {
-      max-width: 980px;
-      margin: 14px auto 40px;
-      padding: 0 12px;
-    }
-
-    .panel {
-      display: none;
+    .tab-btn.active { background: #ffffff; color: #0f172a; border-color: #ffffff; }
+    .container { max-width: 900px; margin: 16px auto; padding: 0 12px 48px; }
+    .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 18px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      padding: 16px;
+      margin-bottom: 14px;
     }
-
-    .panel.active {
-      display: block;
-    }
-
-    h2 {
-      margin: 0 0 12px;
-      font-size: 1.1rem;
-      color: var(--primary);
-    }
-
-    h3 {
-      margin: 14px 0 8px;
-      font-size: 1rem;
-      color: var(--primary);
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-      color: #334155;
-    }
-
-    input, select, textarea {
+    .card h2 { margin: 0 0 12px; font-size: 1rem; }
+    .card h3 { margin: 0 0 10px; font-size: 0.92rem; color: #1e3a8a; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    @media (max-width: 640px) { .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; color: #334155; }
+    input, select {
       width: 100%;
-      padding: 9px 10px;
-      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       background: #fff;
-      color: var(--text);
     }
-
-    button.btn, a.btn {
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 9px 13px;
+      padding: 8px 13px;
       border: none;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       cursor: pointer;
-      background: var(--primary);
-      color: #fff;
-      text-decoration: none;
     }
-
-    button.btn.accent { background: var(--accent); }
-    button.btn.whatsapp, a.btn.whatsapp { background: var(--whatsapp); color: #fff; }
-    button.btn.secondary { background: #475569; }
-    button.btn.danger { background: var(--danger); }
-    button.btn.small, a.btn.small { padding: 6px 10px; font-size: 0.8rem; }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .msg {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      display: none;
-    }
-
-    .msg.ok { display: block; background: var(--success-bg); color: var(--success); }
-    .msg.err { display: block; background: #fee2e2; color: var(--danger); }
-    .msg.info { display: block; background: var(--warn-bg); color: var(--warn); }
-
-    .preview-img {
-      margin-top: 10px;
-      max-width: 220px;
-      max-height: 220px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      display: none;
+    .btn-primary { background: #0f172a; color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid #cbd5e1; color: var(--text); }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+    .photo-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .photo-thumb {
+      width: 78px;
+      height: 78px;
       object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      cursor: pointer;
     }
-
-    .submission-card {
+    .student-row {
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px;
-      margin-top: 10px;
-      background: #f8fafc;
-    }
-
-    .submission-top {
+      margin-bottom: 10px;
+      background: #fff;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 12px;
       flex-wrap: wrap;
     }
-
-    .thumb {
-      width: 96px;
-      height: 96px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      background: #fff;
-    }
-
-    .student-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 8px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      background: #e2e8f0;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      margin-top: 12px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-    }
-
-    th, td {
-      border: 1px solid var(--border);
-      padding: 7px 8px;
-      text-align: left;
-      vertical-align: middle;
-    }
-
-    th {
-      background: #f1f5f9;
-      font-weight: 700;
-    }
-
-    .hidden { display: none !important; }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.78);
-      display: none;
+    .roll-pill {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      z-index: 999;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal-backdrop img {
-      max-width: 95vw;
-      max-height: 88vh;
-      border-radius: 10px;
-      background: #fff;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
+      min-width: 58px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 800;
       font-size: 0.8rem;
-      padding: 12px 16px 28px;
+      margin-right: 6px;
     }
+    .tick-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+    }
+    .tick-box.checked { background: #dcfce7; border-color: #15803d; color: #166534; }
+    .tick-box input { width: 18px; height: 18px; accent-color: #15803d; margin: 0; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; }
+    .badge-wait { background: #fef3c7; color: #92400e; }
+    .badge-done { background: #dcfce7; color: #166534; }
+    .hidden { display: none !important; }
+    .msg { margin-top: 8px; font-size: 0.83rem; font-weight: 700; }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 90vh;
+      overflow: auto;
+      padding: 16px;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .modal-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    .modal-photos img { width: 100%; max-height: 55vh; object-fit: contain; border-radius: 8px; border: 1px solid var(--border); background: #f8fafc; }
   </style>
 </head>
 <body>
   <header>
-    <h1>Yaseen Islamia English Medium School</h1>
-    <p>Maidan, Gagrian (Poonch, J&amp;K) — Winter Vacation Work Portal</p>
-  </header>
-
-  <div class="status-bar">
-    <span id="syncBadge" class="badge">⏳ Connecting Firebase...</span>
-    <span id="statusDetail" style="font-size:0.82rem;color:var(--muted);">Ready</span>
-  </div>
-
-  <div class="tabs" role="tablist">
-    <button id="btn-upload" class="tab-btn active" type="button" onclick="switchTab('upload')">📤 Student Upload</button>
-    <button id="btn-check" class="tab-btn" type="button" onclick="switchTab('check')">✅ Teacher Checking</button>
-    <button id="btn-admin" class="tab-btn" type="button" onclick="switchTab('admin')">🔒 Admin</button>
-  </div>
-
-  <main>
-    <!-- TAB 1: STUDENT UPLOAD -->
-    <section id="tab-upload" class="panel active">
-      <h2>Weekly Vacation Work Upload</h2>
-      <div class="grid-2">
-        <div>
-          <label for="upClass">Class</label>
-          <select id="upClass" onchange="autoFillStudentInfo()">
-            <option value="">Select Class</option>
-            <option value="1st">1st</option>
-            <option value="2nd">2nd</option>
-            <option value="3rd">3rd</option>
-            <option value="4th">4th</option>
-            <option value="5th">5th</option>
-            <option value="6th">6th</option>
-            <option value="7th">7th</option>
-            <option value="8th">8th</option>
-          </select>
-        </div>
-        <div>
-          <label for="upRoll">Roll No.</label>
-          <input id="upRoll" type="text" placeholder="e.g. 26" oninput="autoFillStudentInfo()" />
-        </div>
-        <div>
-          <label for="upName">Student Name</label>
-          <input id="upName" type="text" placeholder="Student full name" />
-        </div>
-        <div>
-          <label for="upWeek">Week / Day Info</label>
-          <select id="upWeek">
-            <option value="Week 1 (Days 1–10)">Week 1 (Days 1–10)</option>
-            <option value="Week 2 (Days 11–20)">Week 2 (Days 11–20)</option>
-            <option value="Week 3 (Days 21–30)">Week 3 (Days 21–30)</option>
-            <option value="Week 4 (Days 31–40)">Week 4 (Days 31–40)</option>
-            <option value="Week 5 (Days 41–50)">Week 5 (Days 41–50)</option>
-            <option value="Week 6 (Days 51–60)">Week 6 (Days 51–60)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="grid-2" style="margin-top:12px;">
-        <div>
-          <label for="upPhoto">Worksheet Photo (Camera / Gallery)</label>
-          <input id="upPhoto" type="file" accept="image/*" onchange="handlePhotoChange(event)" />
-        </div>
-        <div>
-          <label for="upPhotoUrl">Or Photo URL (optional)</label>
-          <input id="upPhotoUrl" type="text" placeholder="https://..." oninput="handlePhotoUrlChange()" />
-        </div>
-      </div>
-
-      <img id="upPreview" class="preview-img" alt="Preview" onclick="openModal(this.src)" />
-
-      <div class="btn-row">
-        <button class="btn accent" type="button" onclick="submitWork()">Submit Work</button>
-        <a id="directWaBtn" class="btn whatsapp" href="https://wa.me/?text=Yaseen%20Islamia%20English%20Medium%20School%20Winter%20Vacation%20Work%20Portal%3A%20https%3A%2F%2Fyaseenschool.github.io%2Fyaseen-vacation-work-portal%2F" target="_blank" rel="noopener">💬 Direct WhatsApp</a>
-        <button class="btn secondary" type="button" onclick="clearUploadForm()">Clear</button>
-      </div>
-      <div id="uploadMsg" class="msg"></div>
-    </section>
-
-    <!-- TAB 2: TEACHER CHECKING -->
-    <section id="tab-check" class="panel">
-      <h2>Teacher Checking &amp; Verification</h2>
-      <div class="grid-2">
-        <div>
-          <label for="filterClass">Filter by Class</label>
-          <select id="filterClass" onchange="renderSubmissions()">
-            <option value="ALL">All Classes</option>
-            <option value="1st">1st</option>
-            <option value="2nd">2nd</option>
-            <option value="3rd">3rd</option>
-            <option value="4th">4th</option>
-            <option value="5th">5th</option>
-            <option value="6th">6th</option>
-            <option value="7th">7th</option>
-            <option value="8th">8th</option>
-          </select>
-        </div>
-        <div>
-          <label for="filterStatus">Filter by Status</label>
-          <select id="filterStatus" onchange="renderSubmissions()">
-            <option value="ALL">All Submissions</option>
-            <option value="PENDING">Pending Tick</option>
-            <option value="CHECKED">Checked / Verified</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="btn-row">
-        <button class="btn whatsapp" type="button" onclick="shareSummaryToWhatsApp()">💬 Share Status Summary on WhatsApp</button>
-        <button class="btn secondary" type="button" onclick="syncFromCloud()">🔄 Refresh from Cloud</button>
-      </div>
-
-      <div id="submissionsList"></div>
-    </section>
-
-    <!-- TAB 3: ADMIN -->
-    <section id="tab-admin" class="panel">
-      <div id="adminLockBox">
-        <h2>Admin Unlock</h2>
-        <div class="grid-2">
-          <div>
-            <label for="adminPinInput">Enter Admin PIN</label>
-            <input id="adminPinInput" type="password" placeholder="PIN: 1234" onkeydown="if(event.key==='Enter') unlockAdmin()" />
-          </div>
-        </div>
-        <div class="btn-row">
-          <button class="btn" type="button" onclick="unlockAdmin()">Unlock Admin</button>
-        </div>
-        <div id="adminLockMsg" class="msg"></div>
-      </div>
-
-      <div id="adminContent" class="hidden">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-          <h2 style="margin:0;">Admin Controls (Unlocked)</h2>
-          <button class="btn secondary" type="button" onclick="lockAdmin()">Lock Admin</button>
-        </div>
-
-        <h3>Firebase Realtime Database (Live Multi-Device Sync)</h3>
-        <div>
-          <label for="fbUrlInput">Firebase Database URL</label>
-          <input id="fbUrlInput" type="text" value="https://yaseenvacation-default-rtdb.asia-southeast1.firebasedatabase.app/" />
-        </div>
-        <div class="btn-row">
-          <button class="btn accent" type="button" onclick="saveAndSyncFirebase()">Save &amp; Connect Firebase</button>
-          <button class="btn" type="button" onclick="pushAllToFirebase()">Push Current Data to Cloud</button>
-          <button class="btn whatsapp" type="button" onclick="sharePortalLinkWhatsApp()">💬 Share Portal Link on WhatsApp</button>
-        </div>
-        <div id="adminMsg" class="msg"></div>
-
-        <h3>Student Roster &amp; Photos</h3>
-        <div class="grid-2">
-          <div>
-            <label for="rosClass">Class</label>
-            <select id="rosClass">
-              <option value="1st">1st</option>
-              <option value="2nd">2nd</option>
-              <option value="3rd">3rd</option>
-              <option value="4th">4th</option>
-              <option value="5th">5th</option>
-              <option value="6th">6th</option>
-              <option value="7th">7th</option>
-              <option value="8th">8th</option>
-            </select>
-          </div>
-          <div>
-            <label for="rosRoll">Roll No.</label>
-            <input id="rosRoll" type="text" placeholder="e.g. 26" />
-          </div>
-          <div>
-            <label for="rosName">Student Name</label>
-            <input id="rosName" type="text" placeholder="Enter student name" />
-          </div>
-          <div>
-            <label for="rosPhotoUrl">Student Photo URL (optional)</label>
-            <input id="rosPhotoUrl" type="text" placeholder="https://..." />
-          </div>
-        </div>
-        <div class="btn-row">
-          <button class="btn" type="button" onclick="addOrUpdateRoster()">Save Student</button>
-          <button class="btn danger" type="button" onclick="clearAllSubmissions()">Clear All Submissions</button>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Photo</th>
-                <th>Class</th>
-                <th>Roll</th>
-                <th>Name</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="rosterTbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    Yaseen Islamia English Medium School, Maidan, Gagrian (Poonch, J&amp;K)
-  </footer>
-
-  <div id="imgModal" class="modal-backdrop" onclick="closeModal()">
-    <img id="modalImg" alt="Full view" />
-  </div>
-
-  <script>
-    const PORTAL_URL = "https://yaseenschool.github.io/yaseen-vacation-work-portal/";
-    const DEFAULT_FB_URL = "https://yaseenvacation-default-rtdb.asia-southeast1.firebasedatabase.app/";
-    const PRIMARY_KEY = "yaseen_vacation_portal_v2";
-    const LEGACY_KEYS = ["yaseen_vacation_portal_v1", "yaseenVacationPortal", "yaseenvacation_state"];
-
-    let state = {
-      pin: "1234",
-      fbUrl: DEFAULT_FB_URL,
-      roster: [
-        { className: "8th", roll: "26", name: "Mohd Umar", photo: "" },
-        { className: "8th", roll: "27", name: "Irfan Ahmed", photo: "" },
-        { className: "8th", roll: "28", name: "Rozina Kouser", photo: "" },
-        { className: "8th", roll: "29", name: "Faizana Ahkter", photo: "" },
-        { className: "8th", roll: "30", name: "Gulnaz Akhter", photo: "" },
-        { className: "8th", roll: "31", name: "Mehurunnisa", photo: "" }
-      ],
-      submissions: []
-    };
-
-    let currentPhotoData = "";
-    let pollTimer = null;
-
-    function normalizeRoster(list) {
-      if (!Array.isArray(list)) return [];
-      return list.map((item) => ({
-        className: String(item.className || item.class || "8th"),
-        roll: String(item.roll || item.rollNo || "").trim(),
-        name: String(item.name || item.studentName || "").trim(),
-        photo: String(item.photo || item.photoUrl || "").trim()
-      })).filter((r) => r.roll || r.name);
-    }
-
-    function normalizeSubmissions(list) {
-      if (!Array.isArray(list)) return [];
-      return list.map((s, idx) => ({
-        id: String(s.id || ("sub_" + idx + "_" + Date.now())),
-        className: String(s.className || s.class || ""),
-        roll: String(s.roll || s.rollNo || ""),
-        name: String(s.name || s.studentName || ""),
-        week: String(s.week || "Week 1 (Days 1–10)"),
-        photo: String(s.photo || s.photoUrl || s.image || ""),
-        checked: Boolean(s.checked || s.verified),
-        submittedAt: String(s.submittedAt || s.date || "")
-      }));
-    }
-
-    function loadLocalState() {
-      const keysToCheck = [PRIMARY_KEY, ...LEGACY_KEYS];
-      for (const k of keysToCheck) {
-        try {
-          const raw = localStorage.getItem(k);
-          if (!raw) continue;
-          const parsed = JSON.parse(raw);
-          if (!parsed || typeof parsed !== "object") continue;
-
-          const parsedRoster = normalizeRoster(parsed.roster);
-          const parsedSubs = normalizeSubmissions(parsed.submissions);
-
-          state = {
-            pin: String(parsed.pin || state.pin || "1234"),
-            fbUrl: String(parsed.fbUrl || state.fbUrl || DEFAULT_FB_URL).trim(),
-            roster: parsedRoster.length ? parsedRoster : state.roster,
-            submissions: parsedSubs.length ? parsedSubs : state.submissions
-          };
-          if (parsedRoster.length || parsedSubs.length) break;
-        } catch (e) {
-          console.warn("Storage parse skipped:", k);
-        }
-      }
-    }
-
-    function saveLocalState() {
-      try {
-        localStorage.setItem(PRIMARY_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.warn("Local save warning:", e);
-      }
-    }
-
-    function getCleanDbBase() {
-      return (state.fbUrl || DEFAULT_FB_URL).trim().replace(/\/+$/, "");
-    }
-
-    async function fbPut(path, data) {
-      const base = getCleanDbBase();
-      if (!base) return;
-      const endpoint = path ? `${base}/${path}.json` : `${base}/.json`;
-      const res = await fetch(endpoint, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
-      });
-      if (!res.ok) throw new Error("Firebase PUT error: " + res.status);
-      return res.json();
-    }
-
-    async function fbGet(path) {
-      const base = getCleanDbBase();
-      if (!base) return null;
-      const endpoint = path ? `${base}/${path}.json` : `${base}/.json`;
-      const res = await fetch(endpoint);
-      if (!res.ok) throw new Error("Firebase GET error: " + res.status);
-      return res.json();
-    }
-
-    async function syncFromCloud() {
-      const badge = document.getElementById("syncBadge");
-      const detail = document.getElementById("statusDetail");
-      try {
-        let cloud = await fbGet("portalData");
-        if (!cloud) {
-          const rootData = await fbGet("");
-          if (rootData && rootData.portalData) {
-            cloud = rootData.portalData;
-          } else if (rootData && (rootData.roster || rootData.submissions)) {
-            cloud = rootData;
-          }
-        }
-
-        if (cloud && typeof cloud === "object") {
-          const cloudRoster = normalizeRoster(cloud.roster);
-          const cloudSubs = normalizeSubmissions(cloud.submissions);
-          if (cloudRoster.length) state.roster = cloudRoster;
-          if (cloudSubs.length) state.submissions = cloudSubs;
-          if (cloud.pin) state.pin = String(cloud.pin);
-          saveLocalState();
-          renderSubmissions();
-          renderRoster();
-        }
-
-        badge.textContent = "🔥 Firebase Live Sync Active";
-        badge.className = "badge live";
-        detail.textContent = "Synced • " + new Date().toLocaleTimeString();
-      } catch (err) {
-        badge.textContent = "⚠️ Local Mode (Check Firebase Rules/Net)";
-        badge.className = "badge";
-        detail.textContent = "Local data active";
-      }
-    }
-
-    async function pushAllToFirebase() {
-      const msgEl = document.getElementById("adminMsg");
-      try {
-        await fbPut("portalData", {
-          pin: state.pin,
-          roster: state.roster,
-          submissions: state.submissions,
-          updatedAt: Date.now()
-        });
-        if (msgEl) showMsg(msgEl, "ok", "Synced roster, submissions & PIN to Firebase!");
-        await syncFromCloud();
-      } catch (err) {
-        if (msgEl) showMsg(msgEl, "err", "Firebase sync failed. Check rules/network.");
-      }
-    }
-
-    function saveAndSyncFirebase() {
-      const inputVal = document.getElementById("fbUrlInput").value.trim();
-      state.fbUrl = inputVal || DEFAULT_FB_URL;
-      saveLocalState();
-      pushAllToFirebase();
-    }
-
-    function switchTab(tabName) {
-      ["upload", "check", "admin"].forEach((t) => {
-        const panel = document.getElementById("tab-" + t);
-        const btn = document.getElementById("btn-" + t);
-        if (panel) panel.classList.toggle("active", t === tabName);
-        if (btn) btn.classList.toggle("active", t === tabName);
-      });
-      if (tabName === "check") renderSubmissions();
-      if (tabName === "admin") renderRoster();
-    }
-
-    function autoFillStudentInfo() {
-      const cls = document.getElementById("upClass").value.trim();
-      const roll = document.getElementById("upRoll").value.trim();
-      const nameInput = document.getElementById("upName");
-      const urlInput = document.getElementById("upPhotoUrl");
-      if (!cls || !roll) return;
-
-      const found = state.roster.find(
-        (r) => String(r.className).toLowerCase() === cls.toLowerCase() && String(r.roll).trim() === roll
-      );
-      if (found) {
-        if (found.name && !nameInput.value.trim()) nameInput.value = found.name;
-        if (found.photo && !currentPhotoData && !urlInput.value.trim()) {
-          urlInput.value = found.photo;
-          handlePhotoUrlChange();
-        }
-      }
-      updateDirectWhatsAppLink();
-    }
-
-    function handlePhotoChange(event) {
-      const file = event.target.files && event.target.files[0];
-      const preview = document.getElementById("upPreview");
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const img = new Image();
-        img.onload = function () {
-          const maxSide = 900;
-          let w = img.width;
-          let h = img.height;
-          if (w > h && w > maxSide) {
-            h = Math.round((h * maxSide) / w);
-            w = maxSide;
-          } else if (h > maxSide) {
-            w = Math.round((w * maxSide) / h);
-            h = maxSide;
-          }
-          const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
-          currentPhotoData = canvas.toDataURL("image/jpeg", 0.72);
-          preview.src = currentPhotoData;
-          preview.style.display = "block";
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function handlePhotoUrlChange() {
-      const url = document.getElementById("upPhotoUrl").value.trim();
-      const preview = document.getElementById("upPreview");
-      if (url) {
-        currentPhotoData = url;
-        preview.src = url;
-        preview.style.display = "block";
-      } else if (!document.getElementById("upPhoto").files.length) {
-        currentPhotoData = "";
-        preview.style.display = "none";
-      }
-    }
-
-    function updateDirectWhatsAppLink(extraText) {
-      const cls = document.getElementById("upClass")?.value.trim() || "";
-      const roll = document.getElementById("upRoll")?.value.trim() || "";
-      const name = document.getElementById("upName")?.value.trim() || "";
-      const week = document.getElementById("upWeek")?.value || "";
-
-      const lines = [
-        "Yaseen Islamia English Medium School (Maidan, Gagrian)",
-        "Winter Vacation Work Portal:",
-        PORTAL_URL
-      ];
-      if (name || cls || roll) {
-        lines.push(`Student: ${name} | Class: ${cls} | Roll: ${roll}`);
-      }
-      if (week) lines.push(`Period: ${week}`);
-      if (extraText) lines.push(extraText);
-
-      const waBtn = document.getElementById("directWaBtn");
-      if (waBtn) {
-        waBtn.href = "https://wa.me/?text=" + encodeURIComponent(lines.join("\n"));
-      }
-    }
-
-    async function submitWork() {
-      const cls = document.getElementById("upClass").value.trim();
-      const roll = document.getElementById("upRoll").value.trim();
-      const name = document.getElementById("upName").value.trim();
-      const week = document.getElementById("upWeek").value;
-      const photoUrlInput = document.getElementById("upPhotoUrl").value.trim();
-      const finalPhoto = currentPhotoData || photoUrlInput;
-      const msgEl = document.getElementById("uploadMsg");
-
-      if (!cls || !roll || !name) {
-        showMsg(msgEl, "err", "Please select Class and enter Roll No. and Student Name.");
-        return;
-      }
-      if (!finalPhoto) {
-        showMsg(msgEl, "err", "Please select a photo or enter a Photo URL.");
-        return;
-      }
-
-      const item = {
-        id: "sub_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        className: cls,
-        roll: roll,
-        name: name,
-        week: week,
-        photo: finalPhoto,
-        checked: false,
-        submittedAt: new Date().toLocaleString()
-      };
-
-      state.submissions.unshift(item);
-      saveLocalState();
-      renderSubmissions();
-      updateDirectWhatsAppLink("Status: Work Submitted");
-      showMsg(msgEl, "ok", "Work submitted! You can also share via Direct WhatsApp.");
-
-      try {
-        await pushAllToFirebase();
-      } catch (e) {}
-    }
-
-    function clearUploadForm() {
-      document.getElementById("upRoll").value = "";
-      document.getElementById("upName").value = "";
-      document.getElementById("upPhoto").value = "";
-      document.getElementById("upPhotoUrl").value = "";
-      document.getElementById("upPreview").style.display = "none";
-      currentPhotoData = "";
-      updateDirectWhatsAppLink();
-    }
-
-    function buildSubmissionWhatsAppUrl(s) {
-      const text = [
-        "Yaseen Islamia English Medium School (Maidan, Gagrian)",
-        "Winter Vacation Work Update",
-        `Student: ${s.name} (Class ${s.className}, Roll ${s.roll})`,
-        `Period: ${s.week}`,
-        `Status: ${s.checked ? "Checked / Verified" : "Pending Verification"}`,
-        `Portal: ${PORTAL_URL}`
-      ].join("\n");
-      return "https://wa.me/?text=" + encodeURIComponent(text);
-    }
-
-    function shareSummaryToWhatsApp() {
-      const total = state.submissions.length;
-      const checkedCount = state.submissions.filter((s) => s.checked).length;
-      const text = [
-        "Yaseen Islamia English Medium School (Maidan, Gagrian)",
-        "Winter Vacation Work Checking Summary",
-        `Total Submissions: ${total} | Checked: ${checkedCount} | Pending: ${total - checkedCount}`,
-        `Portal: ${PORTAL_URL}`
-      ].join("\n");
-      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
-    }
-
-    function sharePortalLinkWhatsApp() {
-      const text = [
-        "Yaseen Islamia English Medium School (Maidan, Gagrian)",
-        "Winter Vacation Work Upload Portal:",
-        PORTAL_URL
-      ].join("\n");
-      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
-    }
-
-    function renderSubmissions() {
-      const listEl = document.getElementById("submissionsList");
-      if (!listEl) return;
-
-      const fClass = document.getElementById("filterClass").value;
-      const fStatus = document.getElementById("filterStatus").value;
-
-      const filtered = state.submissions.filter((s) => {
-        const matchClass = fClass === "ALL" || s.className === fClass;
-        const matchStatus =
-          fStatus === "ALL" ||
-          (fStatus === "CHECKED" && s.checked) ||
-          (fStatus === "PENDING" && !s.checked);
-        return matchClass && matchStatus;
-      });
-
-      if (!filtered.length) {
-        listEl.innerHTML = `<p style="color:var(--muted);margin-top:14px;">No submissions found for the selected filter.</p>`;
-        return;
-      }
-
-      listEl.innerHTML = filtered
-        .map(
-          (s) => `
-          <div class="submission-card">
-            <div class="submission-top">
-              <div>
-                <strong>${escapeHtml(s.name)}</strong> (Class: ${escapeHtml(s.className)}, Roll: ${escapeHtml(s.roll)})<br/>
-                <span style="font-size:0.84rem;color:var(--muted);">${escapeHtml(s.week)} • ${escapeHtml(s.submittedAt || "")}</span><br/>
-                <label style="display:inline-flex;align-items:center;gap:6px;margin-top:8px;cursor:pointer;">
-                  <input type="checkbox" style="width:auto;" ${s.checked ? "checked" : ""} onchange="toggleChecked('${escapeHtml(s.id)}', this.checked)" />
-                  <span>${s.checked ? "✅ Checked / Verified" : "Mark as Checked"}</span>
-                </label>
-                <div class="btn-row" style="margin-top:8px;">
-                  <a class="btn whatsapp small" href="${buildSubmissionWhatsAppUrl(s)}" target="_blank" rel="noopener">💬 WhatsApp</a>
-                </div>
-              </div>
-              ${s.photo ? `<img class="thumb" src="${escapeAttr(s.photo)}" alt="Work photo" onclick="openModal(this.src)" />` : ""}
-            </div>
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    async function toggleChecked(id, checkedVal) {
-      const target = state.submissions.find((s) => s.id === id);
-      if (!target) return;
-      target.checked = Boolean(checkedVal);
-      saveLocalState();
-      renderSubmissions();
-      try {
-        await pushAllToFirebase();
-      } catch (e) {}
-    }
-
-    function unlockAdmin() {
-      const entered = document.getElementById("adminPinInput").value.trim();
-      const msgEl = document.getElementById("adminLockMsg");
-      if (entered === String(state.pin || "1234")) {
-        document.getElementById("adminLockBox").classList.add("hidden");
-        document.getElementById("adminContent").classList.remove("hidden");
-        document.getElementById("fbUrlInput").value = state.fbUrl || DEFAULT_FB_URL;
-        renderRoster();
-      } else {
-        showMsg(msgEl, "err", "Incorrect PIN. Default PIN is 1234.");
-      }
-    }
-
-    function lockAdmin() {
-      document.getElementById("adminPinInput").value = "";
-      document.getElementById("adminContent").classList.add("hidden");
-      document.getElementById("adminLockBox").classList.remove("hidden");
-    }
-
-    async function addOrUpdateRoster() {
-      const cls = document.getElementById("rosClass").value.trim();
-      const roll = document.getElementById("rosRoll").value.trim();
-      const name = document.getElementById("rosName").value.trim();
-      const photo = document.getElementById("rosPhotoUrl").value.trim();
-      const msgEl = document.getElementById("adminMsg");
-
-      if (!cls || !roll || !name) {
-        showMsg(msgEl, "err", "Enter Class, Roll No., and Name.");
-        return;
-      }
-
-      const idx = state.roster.findIndex(
-        (r) => String(r.className) === cls && String(r.roll).trim() === roll
-      );
-      const entry = { className: cls, roll: roll, name: name, photo: photo };
-      if (idx >= 0) {
-        state.roster[idx] = { ...state.roster[idx], ...entry };
-      } else {
-        state.roster.push(entry);
-      }
-
-      document.getElementById("rosRoll").value = "";
-      document.getElementById("rosName").value = "";
-      document.getElementById("rosPhotoUrl").value = "";
-      saveLocalState();
-      renderRoster();
-      showMsg(msgEl, "ok", "Student saved!");
-      try {
-        await pushAllToFirebase();
-      } catch (e) {}
-    }
-
-    async function deleteRosterItem(index) {
-      state.roster.splice(index, 1);
-      saveLocalState();
-      renderRoster();
-      try {
-        await pushAllToFirebase();
-      } catch (e) {}
-    }
-
-    async function clearAllSubmissions() {
-      if (!confirm("Delete all student submissions?")) return;
-      state.submissions = [];
-      saveLocalState();
-      renderSubmissions();
-      try {
-        await pushAllToFirebase();
-      } catch (e) {}
-    }
-
-    function renderRoster() {
-      const tbody = document.getElementById("rosterTbody");
-      if (!tbody) return;
-      tbody.innerHTML = state.roster
-        .map(
-          (r, i) => `
-          <tr>
-            <td>${r.photo ? `<img class="student-avatar" src="${escapeAttr(r.photo)}" alt="Photo" onclick="openModal(this.src)" style="cursor:pointer;" />` : "—"}</td>
-            <td>${escapeHtml(r.className)}</td>
-            <td>${escapeHtml(r.roll)}</td>
-            <td>${escapeHtml(r.name)}</td>
-            <td><button class="btn danger small" type="button" onclick="deleteRosterItem(${i})">Delete</button></td>
-          </tr>
-        `
-        )
-        .join("");
-    }
-
-    function openModal(src) {
-      if (!src) return;
-      document.getElementById("modalImg").src = src;
-      document.getElementById("imgModal").classList.add("open");
-    }
-
-    function closeModal() {
-      document.getElementById("imgModal").classList.remove("open");
-    }
-
-    function showMsg(el, type, text) {
-      el.className = "msg " + type;
-      el.textContent = text;
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function escapeAttr(str) {
-      return escapeHtml(str).replace(/'/g, "&#39;");
-    }
-
-    window.addEventListener("DOMContentLoaded", () => {
-      loadLocalState();
-      updateDirectWhatsAppLink();
-      renderSubmissions();
-      renderRoster();
-      syncFromCloud();
-      pollTimer = setInterval(syncFromCloud, 8000);
-    });
-  </script>
-</body>
-</html>
+    <div class="brand">
+      <img src="data:image/png;base64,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
