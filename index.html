@@ -11,6 +11,7 @@
       --primary: #14365d;
       --primary-light: #1e4f86;
       --accent: #0d9488;
+      --whatsapp: #16a34a;
       --text: #1e293b;
       --muted: #64748b;
       --border: #cbd5e1;
@@ -41,18 +42,18 @@
 
     header h1 {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 700;
     }
 
     header p {
       margin: 4px 0 0;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       opacity: 0.92;
     }
 
     .status-bar {
-      max-width: 960px;
+      max-width: 980px;
       margin: 12px auto 0;
       padding: 0 12px;
       display: flex;
@@ -80,7 +81,7 @@
     }
 
     .tabs {
-      max-width: 960px;
+      max-width: 980px;
       margin: 12px auto 0;
       padding: 0 12px;
       display: grid;
@@ -95,7 +96,7 @@
       color: var(--text);
       border-radius: 10px;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -107,7 +108,7 @@
     }
 
     main {
-      max-width: 960px;
+      max-width: 980px;
       margin: 14px auto 40px;
       padding: 0 12px;
     }
@@ -128,6 +129,12 @@
     h2 {
       margin: 0 0 12px;
       font-size: 1.1rem;
+      color: var(--primary);
+    }
+
+    h3 {
+      margin: 14px 0 8px;
+      font-size: 1rem;
       color: var(--primary);
     }
 
@@ -155,20 +162,27 @@
       color: var(--text);
     }
 
-    button.btn {
-      padding: 10px 14px;
+    button.btn, a.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 13px;
       border: none;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       background: var(--primary);
       color: #fff;
+      text-decoration: none;
     }
 
     button.btn.accent { background: var(--accent); }
+    button.btn.whatsapp, a.btn.whatsapp { background: var(--whatsapp); color: #fff; }
     button.btn.secondary { background: #475569; }
     button.btn.danger { background: var(--danger); }
+    button.btn.small, a.btn.small { padding: 6px 10px; font-size: 0.8rem; }
 
     .btn-row {
       display: flex;
@@ -192,11 +206,12 @@
 
     .preview-img {
       margin-top: 10px;
-      max-width: 240px;
-      max-height: 240px;
+      max-width: 220px;
+      max-height: 220px;
       border-radius: 8px;
       border: 1px solid var(--border);
       display: none;
+      object-fit: cover;
     }
 
     .submission-card {
@@ -211,17 +226,27 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
     .thumb {
-      width: 90px;
-      height: 90px;
+      width: 96px;
+      height: 96px;
       object-fit: cover;
       border-radius: 8px;
       border: 1px solid var(--border);
       cursor: pointer;
+      background: #fff;
+    }
+
+    .student-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #e2e8f0;
     }
 
     .table-wrap {
@@ -232,13 +257,14 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
     th, td {
       border: 1px solid var(--border);
       padding: 7px 8px;
       text-align: left;
+      vertical-align: middle;
     }
 
     th {
@@ -251,7 +277,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.75);
+      background: rgba(0,0,0,0.78);
       display: none;
       align-items: center;
       justify-content: center;
@@ -266,6 +292,13 @@
       max-height: 88vh;
       border-radius: 10px;
       background: #fff;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 12px 16px 28px;
     }
   </style>
 </head>
@@ -293,7 +326,7 @@
       <div class="grid-2">
         <div>
           <label for="upClass">Class</label>
-          <select id="upClass" onchange="autoFillStudentName()">
+          <select id="upClass" onchange="autoFillStudentInfo()">
             <option value="">Select Class</option>
             <option value="1st">1st</option>
             <option value="2nd">2nd</option>
@@ -307,7 +340,7 @@
         </div>
         <div>
           <label for="upRoll">Roll No.</label>
-          <input id="upRoll" type="text" placeholder="e.g. 1" oninput="autoFillStudentName()" />
+          <input id="upRoll" type="text" placeholder="e.g. 26" oninput="autoFillStudentInfo()" />
         </div>
         <div>
           <label for="upName">Student Name</label>
@@ -326,14 +359,22 @@
         </div>
       </div>
 
-      <div style="margin-top:12px;">
-        <label for="upPhoto">Worksheet Photo</label>
-        <input id="upPhoto" type="file" accept="image/*" onchange="handlePhotoChange(event)" />
-        <img id="upPreview" class="preview-img" alt="Preview" />
+      <div class="grid-2" style="margin-top:12px;">
+        <div>
+          <label for="upPhoto">Worksheet Photo (Camera / Gallery)</label>
+          <input id="upPhoto" type="file" accept="image/*" onchange="handlePhotoChange(event)" />
+        </div>
+        <div>
+          <label for="upPhotoUrl">Or Photo URL (optional)</label>
+          <input id="upPhotoUrl" type="text" placeholder="https://..." oninput="handlePhotoUrlChange()" />
+        </div>
       </div>
+
+      <img id="upPreview" class="preview-img" alt="Preview" onclick="openModal(this.src)" />
 
       <div class="btn-row">
         <button class="btn accent" type="button" onclick="submitWork()">Submit Work</button>
+        <a id="directWaBtn" class="btn whatsapp" href="https://wa.me/?text=Yaseen%20Islamia%20English%20Medium%20School%20Winter%20Vacation%20Work%20Portal%3A%20https%3A%2F%2Fyaseenschool.github.io%2Fyaseen-vacation-work-portal%2F" target="_blank" rel="noopener">💬 Direct WhatsApp</a>
         <button class="btn secondary" type="button" onclick="clearUploadForm()">Clear</button>
       </div>
       <div id="uploadMsg" class="msg"></div>
@@ -367,6 +408,11 @@
         </div>
       </div>
 
+      <div class="btn-row">
+        <button class="btn whatsapp" type="button" onclick="shareSummaryToWhatsApp()">💬 Share Status Summary on WhatsApp</button>
+        <button class="btn secondary" type="button" onclick="syncFromCloud()">🔄 Refresh from Cloud</button>
+      </div>
+
       <div id="submissionsList"></div>
     </section>
 
@@ -377,7 +423,7 @@
         <div class="grid-2">
           <div>
             <label for="adminPinInput">Enter Admin PIN</label>
-            <input id="adminPinInput" type="password" placeholder="Default PIN: 1234" />
+            <input id="adminPinInput" type="password" placeholder="PIN: 1234" onkeydown="if(event.key==='Enter') unlockAdmin()" />
           </div>
         </div>
         <div class="btn-row">
@@ -392,22 +438,19 @@
           <button class="btn secondary" type="button" onclick="lockAdmin()">Lock Admin</button>
         </div>
 
-        <hr style="margin:14px 0;border:none;border-top:1px solid var(--border);" />
-
-        <h3>Firebase Realtime Database Sync</h3>
+        <h3>Firebase Realtime Database (Live Multi-Device Sync)</h3>
         <div>
           <label for="fbUrlInput">Firebase Database URL</label>
           <input id="fbUrlInput" type="text" value="https://yaseenvacation-default-rtdb.asia-southeast1.firebasedatabase.app/" />
         </div>
         <div class="btn-row">
-          <button class="btn accent" type="button" onclick="saveAndSyncFirebase()">Save &amp; Sync Now</button>
+          <button class="btn accent" type="button" onclick="saveAndSyncFirebase()">Save &amp; Connect Firebase</button>
           <button class="btn" type="button" onclick="pushAllToFirebase()">Push Current Data to Cloud</button>
+          <button class="btn whatsapp" type="button" onclick="sharePortalLinkWhatsApp()">💬 Share Portal Link on WhatsApp</button>
         </div>
         <div id="adminMsg" class="msg"></div>
 
-        <hr style="margin:16px 0;border:none;border-top:1px solid var(--border);" />
-
-        <h3>Student Roster</h3>
+        <h3>Student Roster &amp; Photos</h3>
         <div class="grid-2">
           <div>
             <label for="rosClass">Class</label>
@@ -424,15 +467,19 @@
           </div>
           <div>
             <label for="rosRoll">Roll No.</label>
-            <input id="rosRoll" type="text" placeholder="e.g. 1" />
+            <input id="rosRoll" type="text" placeholder="e.g. 26" />
           </div>
           <div>
             <label for="rosName">Student Name</label>
             <input id="rosName" type="text" placeholder="Enter student name" />
           </div>
+          <div>
+            <label for="rosPhotoUrl">Student Photo URL (optional)</label>
+            <input id="rosPhotoUrl" type="text" placeholder="https://..." />
+          </div>
         </div>
         <div class="btn-row">
-          <button class="btn" type="button" onclick="addOrUpdateRoster()">Add / Update Student</button>
+          <button class="btn" type="button" onclick="addOrUpdateRoster()">Save Student</button>
           <button class="btn danger" type="button" onclick="clearAllSubmissions()">Clear All Submissions</button>
         </div>
 
@@ -440,6 +487,7 @@
           <table>
             <thead>
               <tr>
+                <th>Photo</th>
                 <th>Class</th>
                 <th>Roll</th>
                 <th>Name</th>
@@ -453,79 +501,117 @@
     </section>
   </main>
 
+  <footer>
+    Yaseen Islamia English Medium School, Maidan, Gagrian (Poonch, J&amp;K)
+  </footer>
+
   <div id="imgModal" class="modal-backdrop" onclick="closeModal()">
     <img id="modalImg" alt="Full view" />
   </div>
 
   <script>
+    const PORTAL_URL = "https://yaseenschool.github.io/yaseen-vacation-work-portal/";
     const DEFAULT_FB_URL = "https://yaseenvacation-default-rtdb.asia-southeast1.firebasedatabase.app/";
-    const STORAGE_KEY = "yaseen_vacation_portal_v2";
+    const PRIMARY_KEY = "yaseen_vacation_portal_v2";
+    const LEGACY_KEYS = ["yaseen_vacation_portal_v1", "yaseenVacationPortal", "yaseenvacation_state"];
 
     let state = {
       pin: "1234",
       fbUrl: DEFAULT_FB_URL,
       roster: [
-        { className: "8th", roll: "26", name: "Mohd Umar" },
-        { className: "8th", roll: "27", name: "Irfan Ahmed" },
-        { className: "8th", roll: "28", name: "Rozina Kouser" },
-        { className: "8th", roll: "29", name: "Faizana Ahkter" },
-        { className: "8th", roll: "30", name: "Gulnaz Akhter" },
-        { className: "8th", roll: "31", name: "Mehurunnisa" }
+        { className: "8th", roll: "26", name: "Mohd Umar", photo: "" },
+        { className: "8th", roll: "27", name: "Irfan Ahmed", photo: "" },
+        { className: "8th", roll: "28", name: "Rozina Kouser", photo: "" },
+        { className: "8th", roll: "29", name: "Faizana Ahkter", photo: "" },
+        { className: "8th", roll: "30", name: "Gulnaz Akhter", photo: "" },
+        { className: "8th", roll: "31", name: "Mehurunnisa", photo: "" }
       ],
       submissions: []
     };
 
-    let currentPhotoBase64 = "";
-    let isAdminUnlocked = false;
+    let currentPhotoData = "";
     let pollTimer = null;
 
+    function normalizeRoster(list) {
+      if (!Array.isArray(list)) return [];
+      return list.map((item) => ({
+        className: String(item.className || item.class || "8th"),
+        roll: String(item.roll || item.rollNo || "").trim(),
+        name: String(item.name || item.studentName || "").trim(),
+        photo: String(item.photo || item.photoUrl || "").trim()
+      })).filter((r) => r.roll || r.name);
+    }
+
+    function normalizeSubmissions(list) {
+      if (!Array.isArray(list)) return [];
+      return list.map((s, idx) => ({
+        id: String(s.id || ("sub_" + idx + "_" + Date.now())),
+        className: String(s.className || s.class || ""),
+        roll: String(s.roll || s.rollNo || ""),
+        name: String(s.name || s.studentName || ""),
+        week: String(s.week || "Week 1 (Days 1–10)"),
+        photo: String(s.photo || s.photoUrl || s.image || ""),
+        checked: Boolean(s.checked || s.verified),
+        submittedAt: String(s.submittedAt || s.date || "")
+      }));
+    }
+
     function loadLocalState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
+      const keysToCheck = [PRIMARY_KEY, ...LEGACY_KEYS];
+      for (const k of keysToCheck) {
+        try {
+          const raw = localStorage.getItem(k);
+          if (!raw) continue;
           const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") continue;
+
+          const parsedRoster = normalizeRoster(parsed.roster);
+          const parsedSubs = normalizeSubmissions(parsed.submissions);
+
           state = {
-            pin: parsed.pin || "1234",
-            fbUrl: (parsed.fbUrl || DEFAULT_FB_URL).trim(),
-            roster: Array.isArray(parsed.roster) ? parsed.roster : state.roster,
-            submissions: Array.isArray(parsed.submissions) ? parsed.submissions : []
+            pin: String(parsed.pin || state.pin || "1234"),
+            fbUrl: String(parsed.fbUrl || state.fbUrl || DEFAULT_FB_URL).trim(),
+            roster: parsedRoster.length ? parsedRoster : state.roster,
+            submissions: parsedSubs.length ? parsedSubs : state.submissions
           };
+          if (parsedRoster.length || parsedSubs.length) break;
+        } catch (e) {
+          console.warn("Storage parse skipped:", k);
         }
-      } catch (e) {
-        console.warn("Local storage load error:", e);
       }
     }
 
     function saveLocalState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(PRIMARY_KEY, JSON.stringify(state));
       } catch (e) {
-        console.warn("Local storage save error:", e);
+        console.warn("Local save warning:", e);
       }
     }
 
     function getCleanDbBase() {
-      const url = (state.fbUrl || DEFAULT_FB_URL).trim().replace(/\/+$/, "");
-      return url;
+      return (state.fbUrl || DEFAULT_FB_URL).trim().replace(/\/+$/, "");
     }
 
     async function fbPut(path, data) {
       const base = getCleanDbBase();
       if (!base) return;
-      const res = await fetch(`${base}/${path}.json`, {
+      const endpoint = path ? `${base}/${path}.json` : `${base}/.json`;
+      const res = await fetch(endpoint, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)
       });
-      if (!res.ok) throw new Error("Firebase PUT failed: " + res.status);
+      if (!res.ok) throw new Error("Firebase PUT error: " + res.status);
       return res.json();
     }
 
     async function fbGet(path) {
       const base = getCleanDbBase();
       if (!base) return null;
-      const res = await fetch(`${base}/${path}.json`);
-      if (!res.ok) throw new Error("Firebase GET failed: " + res.status);
+      const endpoint = path ? `${base}/${path}.json` : `${base}/.json`;
+      const res = await fetch(endpoint);
+      if (!res.ok) throw new Error("Firebase GET error: " + res.status);
       return res.json();
     }
 
@@ -533,22 +619,34 @@
       const badge = document.getElementById("syncBadge");
       const detail = document.getElementById("statusDetail");
       try {
-        const cloud = await fbGet("portalData");
+        let cloud = await fbGet("portalData");
+        if (!cloud) {
+          const rootData = await fbGet("");
+          if (rootData && rootData.portalData) {
+            cloud = rootData.portalData;
+          } else if (rootData && (rootData.roster || rootData.submissions)) {
+            cloud = rootData;
+          }
+        }
+
         if (cloud && typeof cloud === "object") {
-          if (Array.isArray(cloud.roster)) state.roster = cloud.roster;
-          if (Array.isArray(cloud.submissions)) state.submissions = cloud.submissions;
+          const cloudRoster = normalizeRoster(cloud.roster);
+          const cloudSubs = normalizeSubmissions(cloud.submissions);
+          if (cloudRoster.length) state.roster = cloudRoster;
+          if (cloudSubs.length) state.submissions = cloudSubs;
           if (cloud.pin) state.pin = String(cloud.pin);
           saveLocalState();
           renderSubmissions();
           renderRoster();
         }
+
         badge.textContent = "🔥 Firebase Live Sync Active";
         badge.className = "badge live";
         detail.textContent = "Synced • " + new Date().toLocaleTimeString();
       } catch (err) {
         badge.textContent = "⚠️ Local Mode (Check Firebase Rules/Net)";
         badge.className = "badge";
-        detail.textContent = "Offline / Local cache active";
+        detail.textContent = "Local data active";
       }
     }
 
@@ -561,10 +659,10 @@
           submissions: state.submissions,
           updatedAt: Date.now()
         });
-        showMsg(msgEl, "ok", "All roster & submission data pushed to Firebase!");
-        syncFromCloud();
+        if (msgEl) showMsg(msgEl, "ok", "Synced roster, submissions & PIN to Firebase!");
+        await syncFromCloud();
       } catch (err) {
-        showMsg(msgEl, "err", "Could not push to Firebase. Check database rules/connection.");
+        if (msgEl) showMsg(msgEl, "err", "Firebase sync failed. Check rules/network.");
       }
     }
 
@@ -576,8 +674,7 @@
     }
 
     function switchTab(tabName) {
-      const tabs = ["upload", "check", "admin"];
-      tabs.forEach((t) => {
+      ["upload", "check", "admin"].forEach((t) => {
         const panel = document.getElementById("tab-" + t);
         const btn = document.getElementById("btn-" + t);
         if (panel) panel.classList.toggle("active", t === tabName);
@@ -587,27 +684,30 @@
       if (tabName === "admin") renderRoster();
     }
 
-    function autoFillStudentName() {
+    function autoFillStudentInfo() {
       const cls = document.getElementById("upClass").value.trim();
       const roll = document.getElementById("upRoll").value.trim();
       const nameInput = document.getElementById("upName");
+      const urlInput = document.getElementById("upPhotoUrl");
       if (!cls || !roll) return;
+
       const found = state.roster.find(
         (r) => String(r.className).toLowerCase() === cls.toLowerCase() && String(r.roll).trim() === roll
       );
-      if (found && !nameInput.value.trim()) {
-        nameInput.value = found.name;
+      if (found) {
+        if (found.name && !nameInput.value.trim()) nameInput.value = found.name;
+        if (found.photo && !currentPhotoData && !urlInput.value.trim()) {
+          urlInput.value = found.photo;
+          handlePhotoUrlChange();
+        }
       }
+      updateDirectWhatsAppLink();
     }
 
     function handlePhotoChange(event) {
       const file = event.target.files && event.target.files[0];
       const preview = document.getElementById("upPreview");
-      currentPhotoBase64 = "";
-      if (!file) {
-        preview.style.display = "none";
-        return;
-      }
+      if (!file) return;
 
       const reader = new FileReader();
       reader.onload = function (e) {
@@ -628,8 +728,8 @@
           canvas.height = h;
           const ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, w, h);
-          currentPhotoBase64 = canvas.toDataURL("image/jpeg", 0.72);
-          preview.src = currentPhotoBase64;
+          currentPhotoData = canvas.toDataURL("image/jpeg", 0.72);
+          preview.src = currentPhotoData;
           preview.style.display = "block";
         };
         img.src = e.target.result;
@@ -637,19 +737,57 @@
       reader.readAsDataURL(file);
     }
 
+    function handlePhotoUrlChange() {
+      const url = document.getElementById("upPhotoUrl").value.trim();
+      const preview = document.getElementById("upPreview");
+      if (url) {
+        currentPhotoData = url;
+        preview.src = url;
+        preview.style.display = "block";
+      } else if (!document.getElementById("upPhoto").files.length) {
+        currentPhotoData = "";
+        preview.style.display = "none";
+      }
+    }
+
+    function updateDirectWhatsAppLink(extraText) {
+      const cls = document.getElementById("upClass")?.value.trim() || "";
+      const roll = document.getElementById("upRoll")?.value.trim() || "";
+      const name = document.getElementById("upName")?.value.trim() || "";
+      const week = document.getElementById("upWeek")?.value || "";
+
+      const lines = [
+        "Yaseen Islamia English Medium School (Maidan, Gagrian)",
+        "Winter Vacation Work Portal:",
+        PORTAL_URL
+      ];
+      if (name || cls || roll) {
+        lines.push(`Student: ${name} | Class: ${cls} | Roll: ${roll}`);
+      }
+      if (week) lines.push(`Period: ${week}`);
+      if (extraText) lines.push(extraText);
+
+      const waBtn = document.getElementById("directWaBtn");
+      if (waBtn) {
+        waBtn.href = "https://wa.me/?text=" + encodeURIComponent(lines.join("\n"));
+      }
+    }
+
     async function submitWork() {
       const cls = document.getElementById("upClass").value.trim();
       const roll = document.getElementById("upRoll").value.trim();
       const name = document.getElementById("upName").value.trim();
       const week = document.getElementById("upWeek").value;
+      const photoUrlInput = document.getElementById("upPhotoUrl").value.trim();
+      const finalPhoto = currentPhotoData || photoUrlInput;
       const msgEl = document.getElementById("uploadMsg");
 
       if (!cls || !roll || !name) {
         showMsg(msgEl, "err", "Please select Class and enter Roll No. and Student Name.");
         return;
       }
-      if (!currentPhotoBase64) {
-        showMsg(msgEl, "err", "Please select a worksheet photo before submitting.");
+      if (!finalPhoto) {
+        showMsg(msgEl, "err", "Please select a photo or enter a Photo URL.");
         return;
       }
 
@@ -659,7 +797,7 @@
         roll: roll,
         name: name,
         week: week,
-        photo: currentPhotoBase64,
+        photo: finalPhoto,
         checked: false,
         submittedAt: new Date().toLocaleString()
       };
@@ -667,21 +805,55 @@
       state.submissions.unshift(item);
       saveLocalState();
       renderSubmissions();
-      showMsg(msgEl, "ok", "Work submitted successfully!");
+      updateDirectWhatsAppLink("Status: Work Submitted");
+      showMsg(msgEl, "ok", "Work submitted! You can also share via Direct WhatsApp.");
 
       try {
         await pushAllToFirebase();
-      } catch (e) {
-        // Saved locally even if offline
-      }
+      } catch (e) {}
     }
 
     function clearUploadForm() {
       document.getElementById("upRoll").value = "";
       document.getElementById("upName").value = "";
       document.getElementById("upPhoto").value = "";
+      document.getElementById("upPhotoUrl").value = "";
       document.getElementById("upPreview").style.display = "none";
-      currentPhotoBase64 = "";
+      currentPhotoData = "";
+      updateDirectWhatsAppLink();
+    }
+
+    function buildSubmissionWhatsAppUrl(s) {
+      const text = [
+        "Yaseen Islamia English Medium School (Maidan, Gagrian)",
+        "Winter Vacation Work Update",
+        `Student: ${s.name} (Class ${s.className}, Roll ${s.roll})`,
+        `Period: ${s.week}`,
+        `Status: ${s.checked ? "Checked / Verified" : "Pending Verification"}`,
+        `Portal: ${PORTAL_URL}`
+      ].join("\n");
+      return "https://wa.me/?text=" + encodeURIComponent(text);
+    }
+
+    function shareSummaryToWhatsApp() {
+      const total = state.submissions.length;
+      const checkedCount = state.submissions.filter((s) => s.checked).length;
+      const text = [
+        "Yaseen Islamia English Medium School (Maidan, Gagrian)",
+        "Winter Vacation Work Checking Summary",
+        `Total Submissions: ${total} | Checked: ${checkedCount} | Pending: ${total - checkedCount}`,
+        `Portal: ${PORTAL_URL}`
+      ].join("\n");
+      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+    }
+
+    function sharePortalLinkWhatsApp() {
+      const text = [
+        "Yaseen Islamia English Medium School (Maidan, Gagrian)",
+        "Winter Vacation Work Upload Portal:",
+        PORTAL_URL
+      ].join("\n");
+      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
     }
 
     function renderSubmissions() {
@@ -714,11 +886,14 @@
                 <strong>${escapeHtml(s.name)}</strong> (Class: ${escapeHtml(s.className)}, Roll: ${escapeHtml(s.roll)})<br/>
                 <span style="font-size:0.84rem;color:var(--muted);">${escapeHtml(s.week)} • ${escapeHtml(s.submittedAt || "")}</span><br/>
                 <label style="display:inline-flex;align-items:center;gap:6px;margin-top:8px;cursor:pointer;">
-                  <input type="checkbox" style="width:auto;" ${s.checked ? "checked" : ""} onchange="toggleChecked('${s.id}', this.checked)" />
+                  <input type="checkbox" style="width:auto;" ${s.checked ? "checked" : ""} onchange="toggleChecked('${escapeHtml(s.id)}', this.checked)" />
                   <span>${s.checked ? "✅ Checked / Verified" : "Mark as Checked"}</span>
                 </label>
+                <div class="btn-row" style="margin-top:8px;">
+                  <a class="btn whatsapp small" href="${buildSubmissionWhatsAppUrl(s)}" target="_blank" rel="noopener">💬 WhatsApp</a>
+                </div>
               </div>
-              ${s.photo ? `<img class="thumb" src="${s.photo}" alt="Work" onclick="openModal('${s.photo}')" />` : ""}
+              ${s.photo ? `<img class="thumb" src="${escapeAttr(s.photo)}" alt="Work photo" onclick="openModal(this.src)" />` : ""}
             </div>
           </div>
         `
@@ -729,7 +904,7 @@
     async function toggleChecked(id, checkedVal) {
       const target = state.submissions.find((s) => s.id === id);
       if (!target) return;
-      target.checked = !!checkedVal;
+      target.checked = Boolean(checkedVal);
       saveLocalState();
       renderSubmissions();
       try {
@@ -741,7 +916,6 @@
       const entered = document.getElementById("adminPinInput").value.trim();
       const msgEl = document.getElementById("adminLockMsg");
       if (entered === String(state.pin || "1234")) {
-        isAdminUnlocked = true;
         document.getElementById("adminLockBox").classList.add("hidden");
         document.getElementById("adminContent").classList.remove("hidden");
         document.getElementById("fbUrlInput").value = state.fbUrl || DEFAULT_FB_URL;
@@ -752,7 +926,6 @@
     }
 
     function lockAdmin() {
-      isAdminUnlocked = false;
       document.getElementById("adminPinInput").value = "";
       document.getElementById("adminContent").classList.add("hidden");
       document.getElementById("adminLockBox").classList.remove("hidden");
@@ -762,6 +935,7 @@
       const cls = document.getElementById("rosClass").value.trim();
       const roll = document.getElementById("rosRoll").value.trim();
       const name = document.getElementById("rosName").value.trim();
+      const photo = document.getElementById("rosPhotoUrl").value.trim();
       const msgEl = document.getElementById("adminMsg");
 
       if (!cls || !roll || !name) {
@@ -772,17 +946,19 @@
       const idx = state.roster.findIndex(
         (r) => String(r.className) === cls && String(r.roll).trim() === roll
       );
+      const entry = { className: cls, roll: roll, name: name, photo: photo };
       if (idx >= 0) {
-        state.roster[idx].name = name;
+        state.roster[idx] = { ...state.roster[idx], ...entry };
       } else {
-        state.roster.push({ className: cls, roll: roll, name: name });
+        state.roster.push(entry);
       }
 
       document.getElementById("rosRoll").value = "";
       document.getElementById("rosName").value = "";
+      document.getElementById("rosPhotoUrl").value = "";
       saveLocalState();
       renderRoster();
-      showMsg(msgEl, "ok", "Roster updated!");
+      showMsg(msgEl, "ok", "Student saved!");
       try {
         await pushAllToFirebase();
       } catch (e) {}
@@ -814,10 +990,11 @@
         .map(
           (r, i) => `
           <tr>
+            <td>${r.photo ? `<img class="student-avatar" src="${escapeAttr(r.photo)}" alt="Photo" onclick="openModal(this.src)" style="cursor:pointer;" />` : "—"}</td>
             <td>${escapeHtml(r.className)}</td>
             <td>${escapeHtml(r.roll)}</td>
             <td>${escapeHtml(r.name)}</td>
-            <td><button class="btn danger" style="padding:5px 8px;font-size:0.78rem;" type="button" onclick="deleteRosterItem(${i})">Delete</button></td>
+            <td><button class="btn danger small" type="button" onclick="deleteRosterItem(${i})">Delete</button></td>
           </tr>
         `
         )
@@ -825,6 +1002,7 @@
     }
 
     function openModal(src) {
+      if (!src) return;
       document.getElementById("modalImg").src = src;
       document.getElementById("imgModal").classList.add("open");
     }
@@ -846,8 +1024,13 @@
         .replace(/"/g, "&quot;");
     }
 
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
       loadLocalState();
+      updateDirectWhatsAppLink();
       renderSubmissions();
       renderRoster();
       syncFromCloud();
@@ -856,4 +1039,3 @@
   </script>
 </body>
 </html>
-</body></html>
