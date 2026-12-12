@@ -486,7 +486,7 @@
             Saves student work photos &amp; teacher voice notes directly into your Google Drive folder (<code>Yaseen Vacation Portal Uploads</code>) to prevent lag and 3+ min audio cut-offs.
           </div>
           <label>Apps Script Web App URL</label>
-          <input type="text" id="driveBridgeUrlInput" value="https://script.google.com/macros/s/AKfycbyCEgilfSRahZvO3p7x40s7N11DeXx4tKxYo5a1yf4n0zTcsmEzBZn8-QRinkpofXfjw/exec" placeholder="https://script.google.com/macros/s/.../exec">
+          <input type="text" id="driveBridgeUrlInput" value="https://script.google.com/macros/s/AKfycbyYkaQvDfV4g-6zAuMuBzPjSzmBQpU57euN8hes_HV9IWXg-hVgziVpudVRhweStIUH/exec" placeholder="https://script.google.com/macros/s/.../exec">
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center;">
             <button type="button" class="btn btn-accent btn-sm" onclick="saveDriveBridgeUrl()">💾 Save Drive Bridge URL</button>
             <span id="driveBridgeMsg" class="msg" style="margin:0;"></span>
@@ -894,7 +894,7 @@
       return changed;
     }
 
-    const DEFAULT_DRIVE_BRIDGE_URL = "https://script.google.com/macros/s/AKfycbyCEgilfSRahZvO3p7x40s7N11DeXx4tKxYo5a1yf4n0zTcsmEzBZn8-QRinkpofXfjw/exec";
+    const DEFAULT_DRIVE_BRIDGE_URL = "https://script.google.com/macros/s/AKfycbyYkaQvDfV4g-6zAuMuBzPjSzmBQpU57euN8hes_HV9IWXg-hVgziVpudVRhweStIUH/exec";
     const DRIVE_BRIDGE_KEY = "yiemss_drive_bridge_url_v1";
 
     function getDriveBridgeUrl() {
@@ -3105,6 +3105,8 @@
     loadAll();
     if (document.getElementById("tWaDate")) document.getElementById("tWaDate").value = getTodayIsoDate();
     if (document.getElementById("admWaDate")) document.getElementById("admWaDate").value = getTodayIsoDate();
+    const dbInp = document.getElementById("driveBridgeUrlInput");
+    if (dbInp) dbInp.value = getDriveBridgeUrl();
     const fbInp = document.getElementById("fbDbUrlInput");
     if (fbInp) fbInp.value = getFirebaseDbBase() + "/";
     setFbPill("🔥 On-Demand Sync Ready", true);
