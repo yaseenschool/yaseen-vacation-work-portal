@@ -249,11 +249,11 @@
         </div>
       </div>
 
-      <div id="stuMatchedPhotoBox" class="" style="margin-top:10px; padding:10px 12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; display:flex; align-items:center; gap:12px;">
-        <img id="stuMatchedPhotoImg" loading="lazy" alt="Student Photo" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px; border: 1px solid rgb(203, 213, 225); background: rgb(255, 255, 255); display: block;" src="https://lh3.googleusercontent.com/d/1PRwTpCnMNdr0pAWat-tHvnipTBxV-5V0=s400">
+      <div id="stuMatchedPhotoBox" class="hidden" style="margin-top:10px; padding:10px 12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; display:flex; align-items:center; gap:12px;">
+        <img id="stuMatchedPhotoImg" loading="lazy" alt="Student Photo" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px; border: 1px solid rgb(203, 213, 225); background: rgb(255, 255, 255); display: none;">
         <div>
-          <div id="stuMatchedPhotoTitle" style="font-size:0.88rem; font-weight:800; color:#0f172a;">Zahir Ahmed (Class UKG · Roll 28)</div>
-          <div id="stuMatchedPhotoSub" style="font-size:0.78rem; color:#475569; margin-top:2px;">Father: Zaroor Ahmed · Prev: LKG</div>
+          <div id="stuMatchedPhotoTitle" style="font-size:0.88rem; font-weight:800; color:#0f172a;"></div>
+          <div id="stuMatchedPhotoSub" style="font-size:0.78rem; color:#475569; margin-top:2px;"></div>
         </div>
       </div>
 
@@ -916,6 +916,33 @@
         msg.textContent = val ? "Google Drive Bridge URL saved!" : "Cleared Drive Bridge URL.";
       }
     }
+
+    async function uploadDataUrlToDriveBridge(dataUrl, fileName, mimeType) {
+      const bridgeUrl = getDriveBridgeUrl();
+      if (!bridgeUrl || !dataUrl || typeof dataUrl !== "string" || !dataUrl.startsWith("data:")) {
+        return dataUrl;
+      }
+      try {
+        const res = await fetch(bridgeUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            dataUrl: dataUrl,
+            fileName: fileName,
+            mimeType: mimeType || ""
+          })
+        });
+        if (!res.ok) throw new Error("Bridge HTTP " + res.status);
+        const json = await res.json();
+        if (json && json.ok && (json.directUrl || json.viewUrl || json.url)) {
+          return String(json.directUrl || json.viewUrl || json.url).trim();
+        }
+      } catch (e) {
+        // Fallback to original dataUrl if Drive bridge is unreachable or CORS-blocked on response
+      }
+      return dataUrl;
+    }
+
 
     async function pushSingleUploadToFirebase(item) {
       const base = getFirebaseDbBase();
@@ -1664,7 +1691,21 @@
 
       const nowObj = new Date();
       const isoToday = `${nowObj.getFullYear()}-${String(nowObj.getMonth() + 1).padStart(2, "0")}-${String(nowObj.getDate()).padStart(2, "0")}`;
-      const photosCopy = [...currentPhotos];
+      const rawPhotosCopy = [...currentPhotos];
+      const hasBridge = Boolean(getDriveBridgeUrl());
+
+      msg.style.color = "#1e3a8a";
+      msg.textContent = hasBridge
+        ? `⏳ Uploading ${rawPhotosCopy.length} photo(s) to Google Drive...`
+        : "⏳ Preparing upload...";
+
+      const photosCopy = [];
+      for (let i = 0; i < rawPhotosCopy.length; i++) {
+        const safeName = `${cls}_Roll${roll || "NA"}_W${week}_P${i + 1}_${Date.now()}.jpg`;
+        const savedUrl = await uploadDataUrlToDriveBridge(rawPhotosCopy[i], safeName, "image/jpeg");
+        photosCopy.push(savedUrl);
+      }
+
       const newItem = {
         id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
         class: cls,
@@ -2837,11 +2878,14 @@
       const vMsg = document.getElementById("tVoiceMsg");
       if (vMsg) { vMsg.style.color = "#1e3a8a"; vMsg.textContent = "⏳ Saving voice note..."; }
 
+      const audioFileName = `${cleanCls}_Day${cleanDay}_${Date.now()}.webm`;
+      const finalAudioSrc = await uploadDataUrlToDriveBridge(audioDataUrl, audioFileName, "audio/webm");
+
       const noteObj = {
         class: cleanCls,
         day: cleanDay,
         topic: (topic || "").trim(),
-        audio: audioDataUrl,
+        audio: finalAudioSrc,
         ts: Date.now(),
         updatedAt: new Date().toLocaleString()
       };
