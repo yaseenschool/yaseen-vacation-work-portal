@@ -222,7 +222,7 @@
         </div>
         <div id="leftRosterStats" style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border); font-size:0.78rem; color:#334155;">
         <div><strong>Roster:</strong> 256 students</div>
-        <div style="margin-top:4px;"><strong>Uploads:</strong> 155 (59 checked ✓)</div>
+        <div style="margin-top:4px;"><strong>Uploads:</strong> 349 (179 checked ✓)</div>
       </div>
       </aside>
 
@@ -707,10 +707,10 @@
   <div id="workModal" class="modal-bg hidden" onclick="if(event.target.id==='workModal') closeModal()">
     <div class="modal-box">
       <div class="modal-head">
-        <strong id="modalTitle">Student Work</strong>
+        <strong id="modalTitle">Roll 7 — Ahsan Ali (Class LKG, Week 1)</strong>
         <button type="button" class="btn btn-outline btn-sm" onclick="closeModal()">✕ Close</button>
       </div>
-      <div id="modalBody"></div>
+      <div id="modalBody"><p style="color:#64748b; font-size:0.88rem;">No work uploaded yet for Roll 7 in Week 1.</p></div>
     </div>
   </div>
 
@@ -1953,6 +1953,76 @@
       }
     }
 
+    async function removeDuplicateStudentPhotos(cls, roll, week) {
+      const matching = uploads.filter(u => u.class === cls && String(u.roll).trim() === String(roll).trim() && String(u.week) === String(week));
+      if (!matching.length) return;
+      if (!confirm("Remove exact duplicate photos for this student in Week " + week + "?")) return;
+
+      const seen = new Set();
+      let removedCount = 0;
+
+      for (const it of matching) {
+        if (!Array.isArray(it.photos) || it.photos.length === 0) {
+          await fetchSingleUploadPhotosById(it.id);
+        }
+        const cur = uploads.find(x => x.id === it.id);
+        if (!cur || !Array.isArray(cur.photos)) continue;
+
+        const nextPhotos = [];
+        const nextRevs = [];
+        const revs = normalizePageReviews(cur);
+
+        for (let i = 0; i < cur.photos.length; i++) {
+          const p = cur.photos[i];
+          const r = revs[i] || "";
+          if (seen.has(p)) {
+            removedCount++;
+          } else {
+            seen.add(p);
+            nextPhotos.push(p);
+            nextRevs.push(r);
+          }
+        }
+
+        cur.photos = nextPhotos;
+        cur.pageReviews = nextRevs;
+        cur.photoCount = nextPhotos.length;
+        cur.ticked = nextRevs.some(x => x === "tick");
+        cur.updatedAt = Date.now();
+        fetchedFullUploadIds.delete(it.id);
+
+        if (nextPhotos.length === 0 && !cur.markedByTeacher) {
+          const idx = uploads.findIndex(x => x.id === cur.id);
+          if (idx !== -1) uploads.splice(idx, 1);
+          await syncDeletedUploadStateToFirebase(cur, true);
+        } else {
+          await syncDeletedUploadStateToFirebase(cur, false);
+        }
+      }
+
+      saveUploadsLocalOnly();
+      renderIndividualRollList();
+      alert(removedCount > 0 ? ("Removed " + removedCount + " duplicate photo(s).") : "No exact duplicate photos found.");
+      await openStudentWork(cls, roll, week);
+    }
+
+    async function deleteAllStudentWeekUploads(cls, roll, week) {
+      const matching = uploads.filter(u => u.class === cls && String(u.roll).trim() === String(roll).trim() && String(u.week) === String(week));
+      if (!matching.length) return;
+      if (!confirm("Delete ALL uploaded entries for Roll " + roll + " in Week " + week + "?")) return;
+
+      for (const it of matching) {
+        const idx = uploads.findIndex(x => x.id === it.id);
+        if (idx !== -1) uploads.splice(idx, 1);
+        fetchedFullUploadIds.delete(it.id);
+        await syncDeletedUploadStateToFirebase(it, true);
+      }
+
+      saveUploadsLocalOnly();
+      renderIndividualRollList();
+      await openStudentWork(cls, roll, week);
+    }
+
     async function deleteEntireUploadEntry(uploadId, cls, roll, week) {
       if (!confirm("Delete this entire upload entry?")) return;
       const idx = uploads.findIndex(u => u.id === uploadId);
@@ -2060,7 +2130,24 @@
         return;
       }
 
-      body.innerHTML = items.map(it => {
+      const totalPagesAcrossEntries = items.reduce((sum, x) => {
+        const vp = (x.photos || []).filter(p => typeof p === "string" && (p.startsWith("data:image/") || p.startsWith("http")));
+        return sum + vp.length;
+      }, 0);
+
+      const bulkBarHtml = totalPagesAcrossEntries > 1 ? `
+        <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:10px; padding:10px 12px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div style="font-size:0.8rem; color:#991b1b; font-weight:700;">
+            ⚠️ Multiple pages found (${totalPagesAcrossEntries} pages). Remove duplicate photos or clear all entries for this week.
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" style="background:#dc2626; color:#fff;" onclick="removeDuplicateStudentPhotos('${cls}', '${roll}', '${week}')">🧹 Remove Duplicate Photos</button>
+            <button type="button" class="btn btn-outline btn-sm" style="color:#b91c1c; border-color:#fca5a5; background:#fff;" onclick="deleteAllStudentWeekUploads('${cls}', '${roll}', '${week}')">🗑 Delete All (${totalPagesAcrossEntries}P)</button>
+          </div>
+        </div>
+      ` : "";
+
+      body.innerHTML = bulkBarHtml + items.map(it => {
         const validPhotos = (it.photos || []).filter(pSrc => typeof pSrc === "string" && (pSrc.startsWith("data:image/") || pSrc.startsWith("http")));
         const revs = normalizePageReviews({ ...it, photoCount: Math.max(validPhotos.length, getUploadPhotoCount(it)) });
         const labelPrefix = isTeacherOnlyTickEntry(it) ? "Teacher Tick Only" : "Submitted";
