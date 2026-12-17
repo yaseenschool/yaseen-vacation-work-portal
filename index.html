@@ -1726,7 +1726,7 @@
         photoCount: photosCopy.length,
         pageReviews: [],
         photos: photosCopy,
-        ticked: false,
+        ticked: true,
         dateIso: isoToday,
         time: nowObj.toLocaleString()
       };
@@ -1745,7 +1745,7 @@
       const ok = await pushSingleUploadToFirebase(newItem);
       msg.style.color = ok ? "#15803d" : "#b45309";
       msg.textContent = ok
-        ? `✓ Uploaded (${approxKb} KB) & synced!`
+        ? `✓ Uploaded (${approxKb} KB) & Marked as Checked!`
         : "Saved locally (check internet to sync).";
       isUploadingWork = false;
       if (upBtn) upBtn.disabled = false;
@@ -2674,7 +2674,7 @@
         }
       });
       const revCounts = getPageReviewCounts(matches);
-      const isChecked = matches.some(m => m.ticked) || anyTick || anyCross;
+      const isChecked = true;
       const summaryLine = revCounts.totalPages > 0
         ? `Total Uploaded: <strong>${revCounts.totalPages}</strong> page(s) · <strong>✓ ${revCounts.tickCount}</strong> Tick · <strong>✕ ${revCounts.crossCount}</strong> Cross`
         : `Uploaded (${latestTime})`;
@@ -2727,7 +2727,7 @@
         let stLabel = `<span class="badge" style="background:#f1f5f9; color:#475569;">Not Uploaded</span>`;
         if (matches.length) {
           const rc = getPageReviewCounts(matches);
-          const hasRev = rc.tickCount > 0 || rc.crossCount > 0 || matches.some(m => m.ticked);
+          const hasRev = true;
           stLabel = hasRev
             ? `<span class="badge badge-done">${rc.totalPages}P · ✓${rc.tickCount} ✕${rc.crossCount}</span>`
             : `<span class="badge badge-wait">${rc.totalPages}P · Pending</span>`;
