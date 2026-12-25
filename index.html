@@ -849,7 +849,7 @@
           ...ru,
           photoCount: pCount,
           pageReviews: Array.isArray(ru.pageReviews) ? ru.pageReviews : [],
-          photos: keepPhotos ? photosArr : []
+          photos: keepPhotos ? photosArr : (photosArr.filter(p => typeof p === 'string' && p.indexOf('http') === 0))
         };
         if (!localById.has(ru.id)) {
           uploads.push(normRu);
@@ -1241,26 +1241,36 @@
     }
 
     // 4) Student clicks "Check My Work Status" -> fetches ONLY uploads matching that student's Roll No.
+    const stuStatusCacheTs = new Map();
     async function fetchSingleStudentUploadsFromFirebase(cls, roll) {
       const base = getFirebaseDbBase();
       if (!base || !roll) return;
       const cleanRoll = String(roll).trim();
       const cleanCls = String(cls || "LKG").trim();
+      const cacheKey = `${cleanCls}__${cleanRoll}`;
+      const now = Date.now();
+      const prevTs = stuStatusCacheTs.get(cacheKey) || 0;
+      if (now - prevTs < 5 * 60 * 1000) {
+        return;
+      }
       try {
         const qUrl = `${base}/yaseenUploadsById.json?orderBy=%22roll%22&equalTo=${encodeURIComponent(JSON.stringify(cleanRoll))}`;
         const res = await fetch(qUrl);
         if (res.ok) {
           const obj = await res.json();
           if (obj && typeof obj === "object") {
-            const matching = Object.values(obj).filter(u => u && String(u.class || "").trim() === cleanCls);
+            const matching = Object.values(obj)
+              .filter(u => u && String(u.class || "").trim() === cleanCls)
+              .map(u => ({ ...u, photos: [] }));
             mergeRemoteUploadsArray(matching, false);
+            stuStatusCacheTs.set(cacheKey, now);
             updateLeftRosterStats();
             return;
           }
         }
-      } catch (e) {}
-      // Fallback: load only selected class
-      await fetchClassUploadsFromFirebase(cleanCls, false);
+      } catch (e) {
+        // Do NOT fall back to downloading all class uploads to protect mobile data
+      }
     }
 
     // 5) User clicks "Open Work" on a specific student -> fetches full photos ONLY for that single upload record
@@ -3310,7 +3320,7 @@
     const fbInp = document.getElementById("fbDbUrlInput");
     if (fbInp) fbInp.value = getFirebaseDbBase() + "/";
     setFbPill("🔥 On-Demand Sync Ready", true);
-    pullRosterFromFirebaseNow(null).then(() => fillByRoll());
+    fillByRoll();
     document.getElementById('sec-student')?.classList.remove('hidden');
     document.getElementById('sec-teacher')?.classList.add('hidden');
     document.getElementById('sec-admin')?.classList.add('hidden');
