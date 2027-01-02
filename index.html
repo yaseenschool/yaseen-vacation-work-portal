@@ -333,7 +333,7 @@
         <div id="stuVoicePlayerBox" style="margin-top:10px;"></div>
       </div>
     </section>
-        <section id="sec-admin" class="">
+        <section id="sec-admin" class="hidden">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
           <h2 style="margin:0;">Admin Controls (Unlocked)</h2>
@@ -471,7 +471,7 @@
             Connects roster, student uploads, teacher ticks &amp; PIN live across all phones/devices.
           </div>
           <label>Firebase Database URL</label>
-          <input type="text" id="fbDbUrlInput" value="https://yaseenvacation-default-rtdb.asia-southeast1.firebasedatabase.app/" placeholder="https://your-project-default-rtdb.firebaseio.com/">
+          <input type="text" id="fbDbUrlInput" value="https://yaseenvacation-2-default-rtdb.asia-southeast1.firebasedatabase.app/" placeholder="https://your-project-default-rtdb.firebaseio.com/">
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center;">
             <button type="button" class="btn btn-sm" style="background:#0f172a; color:#fff;" onclick="saveAndConnectFirebase()">🔥 Save &amp; Connect Firebase</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="pushAllDataToFirebase(true)">⬆ Push Current Data to Cloud</button>
@@ -815,15 +815,17 @@
       updateLeftRosterStats();
     }
 
-    const DEFAULT_FB_DB_URL = "https://yaseenvacation-default-rtdb.asia-southeast1.firebasedatabase.app/";
-    const FB_URL_KEY = "yiemss_firebase_db_url_v1";
+    const DEFAULT_FB_DB_URL = "https://yaseenvacation-2-default-rtdb.asia-southeast1.firebasedatabase.app/";
+    const FB_URL_KEY = "yiemss_firebase_db_url_v2";
 
     function getFirebaseDbBase() {
+      const forced = (DEFAULT_FB_DB_URL || "").trim().replace(/\/+$/, "");
+      if (forced) return forced;
       try {
         const saved = localStorage.getItem(FB_URL_KEY);
-        return (saved || DEFAULT_FB_DB_URL).trim().replace(/\/+$/, "");
+        return (saved || "").trim().replace(/\/+$/, "");
       } catch (e) {
-        return DEFAULT_FB_DB_URL.replace(/\/+$/, "");
+        return "";
       }
     }
 
